@@ -27,19 +27,25 @@ The model reduces test chroma MAE by 18.14% and RMSE by 18.26% relative to grays
 
 ## Training findings
 
-Trained for 20 epochs. Best validation L1: 0.057934 (epoch 18), compared with grayscale 0.072697. Epoch 20 deteriorated to 0.195144; using batch statistics instead of stored BatchNorm statistics reduced its diagnostic validation error to 0.063164. This suggests normalization instability contributed to the failure. The deployed model uses epoch 18, not the final epoch.
+Trained for 20 epochs. Best validation L1: 0.057934 (epoch 18), compared with grayscale 0.072697. Epoch 20 deteriorated to 0.195144; using batch statistics instead of stored BatchNorm statistics reduced its diagnostic validation error to 0.063164. This suggests normalization instability contributed to the failure. The inference model uses epoch 18, not the final epoch.
 
 ## Run locally
 
-Install Python dependencies, place the exported epoch-18 generator state dictionary named `chromagan_generator.pth` beside `app.py`, then run:
+Clone the repository, install Python dependencies, and run:
 
 ```bash
+git clone https://github.com/MehralRao/ChromaGAN-Image-Colorization.git
+cd ChromaGAN-Image-Colorization
 pip install -r requirements.txt
 python app.py
 ```
 
-The app supports CPU and CUDA. Model weights and the training notebook are supplied separately until uploaded. The dataset is not redistributed here.
+The app supports CPU and CUDA and automatically downloads and verifies the pretrained generator weights on first launch. Alternatively, [download the weights manually](https://github.com/MehralRao/ChromaGAN-Image-Colorization/releases/download/v1.0.0/chromagan_generator.pth) and place them beside `app.py`. Internet access is required for the initial automatic download.
+
+[Model release v1.0.0](https://github.com/MehralRao/ChromaGAN-Image-Colorization/releases/tag/v1.0.0)
+
+The dataset is not redistributed here.
 
 ## Limitations
 
-The model predicts plausible rather than historically accurate colors. Muted colors, incorrect hues and resizing artifacts are possible. It is trained on scenic images, not general photographs. The original academic project was collaborative; this repository documents the subsequent V2 upgrade by Mehral Arif Rao. Original contributors should be credited by name once confirmed.
+The model predicts plausible rather than historically accurate colors. Muted colors, incorrect hues and resizing artifacts are possible. It is trained on scenic images, not general photographs. Developed independently by Mehral Arif Rao.
