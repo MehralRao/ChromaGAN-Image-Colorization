@@ -1,0 +1,18 @@
+{
+  "test_images": 2062,
+  "best_epoch": 18,
+  "validation_L1": 0.0579338393829487,
+  "chromagan": {
+    "mae": 0.057286,
+    "rmse": 0.076514,
+    "psnr_db": 25.4622,
+    "ssim": 0.9352
+  },
+  "grayscale": {
+    "mae": 0.06998,
+    "rmse": 0.093602,
+    "psnr_db": null,
+    "psnr_note": "Infinite arithmetic mean due to exact matches",
+    "ssim": 0.9441
+  }
+}
