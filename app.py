@@ -1,4 +1,6 @@
 from pathlib import Path
+import hashlib
+from urllib.request import urlretrieve
 import cv2
 import gradio as gr
 import numpy as np
@@ -8,7 +10,16 @@ from model import UNetGenerator
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 weights = Path(__file__).with_name("chromagan_generator.pth")
 if not weights.exists():
-    raise FileNotFoundError("Place chromagan_generator.pth beside app.py.")
+    temporary = weights.with_suffix(".download")
+    try:
+        urlretrieve("https://github.com/MehralRao/ChromaGAN-Image-Colorization/releases/download/v1.0.0/chromagan_generator.pth", temporary)
+        with temporary.open("rb") as f:
+            actual = hashlib.file_digest(f, "sha256").hexdigest()
+        if actual != "185f73eb32c8b577f474ea94cce4dd8026bba03fb6686676e95b995e303f76dc":
+            raise RuntimeError("Downloaded model checksum mismatch.")
+        temporary.replace(weights)
+    finally:
+        temporary.unlink(missing_ok=True)
 generator = UNetGenerator().to(device)
 generator.load_state_dict(torch.load(weights, map_location=device, weights_only=True))
 generator.eval()
